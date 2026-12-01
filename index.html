@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Notre élection Miss France · PSI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7fa,#150914);--ink:light-dark(#25101f,#f7eef4);--mute:light-dark(#6e5869,#bba5b5);--card:light-dark(#ffffff,#22101f);--line:light-dark(#eadde6,#3b2236);--plum:#4b1046;--plum2:#2e0a2b;--gold:#d8b062;--gold2:#f4dea2;--acc:light-dark(#b0124f,#ff6fa3)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Bodoni Moda",Georgia,serif;line-height:1.05;text-wrap:balance;margin:0}
+.top{background:radial-gradient(120% 140% at 85% -20%,#7a1d6f 0,var(--plum) 45%,var(--plum2) 100%);color:#fff;padding:clamp(22px,4vw,44px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top svg{width:54px;height:40px;margin-bottom:6px}
+h1{font-size:clamp(32px,5vw,48px)}
+.sub{color:#ecd9e8;margin:8px 0 0;max-width:62ch}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px) 130px}
+.who{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.who label{font-weight:600}
+select{font:16px Inter,sans-serif;min-height:46px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:200px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 16px;color:var(--mute)}
+.note.warn{border-color:var(--acc);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.cw{display:flex;flex-direction:column}
+.cand{flex:1;position:relative;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:0 0 14px;cursor:pointer;font:inherit;overflow:hidden;transition:transform .15s,border-color .15s}
+.cand:hover:not(:disabled){transform:translateY(-2px)}
+.cand:disabled{cursor:default;opacity:.8}
+.cand:focus-visible,.btn:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cand img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%;background:var(--line)}
+.sash{position:relative;display:block;margin:-16px 10px 10px -10px;transform:rotate(-3deg);background:linear-gradient(90deg,#efe4ec,#f8f1f6);color:#5b3a55;font:600 12px/1 Inter,sans-serif;padding:7px 10px 7px 26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.cand.on{border-color:var(--gold)}
+.cand.on .sash{background:linear-gradient(90deg,#c99a45,var(--gold2) 60%,#d9b062);color:#3a1a33}
+.cand b{display:block;font-size:16px;line-height:1.25;margin:0 14px}
+.tick{position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.85)}
+.cand.on .tick{border-color:var(--gold);background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%233a1a33' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.bar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom))}
+.bar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;min-height:48px;padding:0 22px;font:600 16px Inter,sans-serif;cursor:pointer;background:var(--plum);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.msg{color:var(--mute);font-size:15px}
+.done{text-align:center;background:radial-gradient(120% 140% at 80% 0,#7a1d6f,var(--plum2));color:#fff;border-radius:18px;padding:32px 20px;margin-bottom:20px}
+.done h2{font-size:clamp(28px,5vw,40px);margin-bottom:8px}.done p{margin:0;color:#ecd9e8}
+.done button{margin-top:16px;background:var(--gold);color:#2e0a2b}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cand b{font-size:15px}select{flex:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <svg viewBox="0 0 54 40" aria-hidden="true"><path d="M4 34 L8 10 L18 22 L27 4 L36 22 L46 10 L50 34 Z" fill="#f4dea2" stroke="#c99a45" stroke-width="2" stroke-linejoin="round"/><rect x="4" y="33" width="46" height="5" rx="2" fill="#c99a45"/><circle cx="27" cy="4" r="3" fill="#fff"/><circle cx="8" cy="10" r="2.5" fill="#fff"/><circle cx="46" cy="10" r="2.5" fill="#fff"/></svg>
+  <h1 id="title">Notre élection Miss France</h1>
+  <p class="sub" id="sub">Paris Seine Immobilier élit sa propre Miss France 2027 parmi les 31 candidates officielles.</p>
+</div></header>
+<main class="band"><div class="wrap" id="main"><p class="note">Chargement…</p></div></main>
+<div class="bar" id="bar" hidden><div class="wrap"><span class="msg" id="barmsg"></span><button class="btn" id="vote">Voter</button></div></div>
+
+<script>
+{
+const C=[["alsace","Alsace","Chiara Blazevic"],["aquitaine","Aquitaine","Solène Videau"],["auvergne","Auvergne","Lina Berthelier"],["bourgogne","Bourgogne","Ilona Perrot"],["bretagne","Bretagne","Margot Ferré-Bernard"],["centre","Centre-Val de Loire","Justine Bourrelier"],["champagne","Champagne-Ardenne","Céline Leduc"],["corse","Corse","Satine Nomary"],["cotedazur","Côte d'Azur","May Haoues"],["franchecomte","Franche-Comté","Emma Ninot"],["guadeloupe","Guadeloupe","Julia Désirée"],["guyane","Guyane","Sandra Justine"],["idf","Île-de-France","Camilla Alash"],["languedoc","Languedoc","Candice Gauch"],["limousin","Limousin","Élise Escuriol"],["lorraine","Lorraine","Léane Froment"],["martinique","Martinique","Maureen-Alycia Lucea-Merlin"],["mayotte","Mayotte","Emma Saïd Issouf"],["midipyrenees","Midi-Pyrénées","Carla Rachail"],["npdc","Nord-Pas-de-Calais","Shana Mendes"],["normandie","Normandie","Pauline Gourlez"],["caledonie","Nouvelle-Calédonie","Lana Prost"],["pdl","Pays de la Loire","Maëlle Hamon"],["picardie","Picardie","Marie Villez"],["poitou","Poitou-Charentes","Mandy Goudal"],["provence","Provence","Ophélie Vitalbo"],["reunion","Réunion","Laetitia Roguet"],["rhonealpes","Rhône-Alpes","Julia Grid-Costantino"],["roussillon","Roussillon","Juliette Gauthier"],["stmartin","Saint-Martin et Saint-Barthélemy","Naïla Parotte"],["tahiti","Tahiti","Leia Diard"]];
+const byLabel=Object.fromEntries(C.map(c=>[`Miss ${c[1]} · ${c[2]}`,c]));
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const $=s=>document.querySelector(s);
+const TXT={1:["Manche 1 : tes 12 préférées","Choisis tes 12 candidates préférées parmi les 31. Les 12 qui recevront le plus de voix passent à la manche 2."],
+2:["Manche 2 : ton top 5","Voici les 12 candidates retenues par l'équipe. Choisis tes 5 préférées : les 5 plus votées passent en finale."],
+3:["Manche 3 : notre Miss","Voici notre top 5. Vote pour une seule candidate : la plus votée sera la Miss France de Paris Seine Immobilier !"]};
+let cfg=null,sel=[],me="",sending=false,sent=false,voted=new Set(),closedSrv=false;
+try{me=localStorage.getItem("psi-miss-nom")||""}catch(e){}
+
+function closed(){return !cfg||!cfg.action||closedSrv||(cfg.limite&&Date.now()>cfg.limite)}
+async function loadStatus(){
+  if(!cfg||!cfg.statut||!/^https:\/\/script\.google(usercontent)?\.com\//.test(cfg.statut))return;
+  try{const r=await fetch(cfg.statut+(cfg.statut.includes("?")?"&":"?")+"t="+Date.now());const d=await r.json();
+    if(d&&d.manche===cfg.manche){voted=new Set((d.votants||[]).map(String));closedSrv=d.ouvert===false}
+    if(!sent&&me&&voted.has(me)){me="";try{localStorage.removeItem("psi-miss-nom")}catch(e){}}
+    if(!sending)render()}catch(e){}}
+function fmt(t){return new Date(t).toLocaleString("fr-FR",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}
+
+function render(){
+  const m=$("#main");
+  if(!cfg){m.innerHTML=`<p class="note warn">Impossible de charger la configuration du vote. Réessaie dans un instant.</p>`;$("#bar").hidden=true;return}
+  if(!cfg.action){m.innerHTML=`<p class="note">Le vote n'est pas encore ouvert. Reviens bientôt !</p>`;$("#bar").hidden=true;return}
+  const n=cfg.nombre;
+  $("#title").textContent=TXT[cfg.manche]?.[0]||"Notre élection Miss France";
+  $("#sub").textContent=TXT[cfg.manche]?.[1]||"";
+  let h="";
+  if(sent){h+=`<div class="done"><h2>Merci ${esc(me)} !</h2><p>Ton vote est enregistré. Rendez-vous à la prochaine manche !</p></div>`;m.innerHTML=h;$("#bar").hidden=true;return}
+  if(closed())h+=`<p class="note warn">Les votes de cette manche sont clos${cfg.limite?" depuis le "+esc(fmt(cfg.limite)):""}. Merci à tous !</p>`;
+  else if(cfg.limite)h+=`<p class="note">Vote ouvert jusqu'au ${esc(fmt(cfg.limite))}.</p>`;
+  const names=(cfg.prenoms||[]).slice().sort((a,b)=>a.localeCompare(b,"fr"));
+  h+=`<div class="who"><label for="nom">Qui es-tu ?</label><select id="nom"><option value="">Choisis ton prénom</option>${names.map(p=>voted.has(p)?`<option disabled value="${esc(p)}">${esc(p)} · a voté ✓</option>`:`<option${p===me?" selected":""} value="${esc(p)}">${esc(p)}</option>`).join("")}</select></div>`;
+  const left=names.filter(p=>!voted.has(p)).length;
+  if(voted.size)h+=`<p class="msg" style="margin:-6px 0 14px">${voted.size} vote${voted.size>1?"s":""} enregistré${voted.size>1?"s":""} · ${left} personne${left>1?"s":""} n'${left>1?"ont":"a"} pas encore voté</p>`;
+  h+=`<div class="grid">${(cfg.candidates||[]).map(l=>{const c=byLabel[l];if(!c)return"";const on=sel.includes(l);
+    return `<div class="cw"><button class="cand${on?" on":""}" data-l="${esc(l)}" aria-pressed="${on}"${closed()?" disabled":""}><img src="photos/${c[0]}.jpg" alt="" loading="lazy" width="400" height="500"><span class="tick" aria-hidden="true"></span><span class="sash">Miss ${esc(c[1])}</span><b>${esc(c[2])}</b></button></div>`}).join("")}</div>`;
+  m.innerHTML=h;
+  $("#bar").hidden=closed();
+  const ok=me&&sel.length===n;
+  $("#vote").disabled=!ok||sending;
+  $("#vote").textContent=sending?"Envoi…":"Voter";
+  $("#barmsg").textContent=!me?"Choisis d'abord ton prénom.":n===1?(sel.length?"Ta Miss : "+byLabel[sel[0]][2]:"Touche ta candidate."):`${sel.length}/${n} sélectionnées`;
+}
+
+document.addEventListener("change",e=>{if(e.target.id==="nom"){me=e.target.value;try{localStorage.setItem("psi-miss-nom",me)}catch(x){}render()}});
+document.addEventListener("click",e=>{
+  if(e.target.id==="vote"){send();return}
+  const b=e.target.closest(".cand");if(!b||b.disabled)return;
+  const l=b.dataset.l,n=cfg.nombre,i=sel.indexOf(l);
+  if(n===1)sel=i>=0?[]:[l];
+  else if(i>=0)sel.splice(i,1);
+  else if(sel.length<n)sel.push(l);
+  else{$("#barmsg").textContent=`Déjà ${n} sélectionnées : retire d'abord une candidate.`;return}
+  render();
+});
+
+async function send(){
+  if(sending||closed()||!me||sel.length!==cfg.nombre)return;
+  sending=true;render();
+  await loadStatus();
+  if(voted.has(me)){sending=false;me="";render();$("#barmsg").textContent="Ce prénom a déjà voté pour cette manche.";return}
+  const body=new URLSearchParams();body.append(cfg.champNom,me);for(const l of sel)body.append(cfg.champChoix,l);
+  try{await fetch(cfg.action,{method:"POST",mode:"no-cors",body});sent=true;voted.add(me);window.scrollTo({top:0,behavior:"smooth"})}
+  catch(e){$("#barmsg").textContent="Envoi impossible : vérifie ta connexion et réessaie."}
+  sending=false;render();
+}
+
+fetch("config.json?"+Date.now()).then(r=>r.json()).then(c=>{cfg=c;render();loadStatus()}).catch(()=>{cfg=null;render()});
+setInterval(()=>{if(cfg&&!sent&&!sending)loadStatus()},30000);
+setInterval(()=>{if(cfg&&cfg.limite&&!sent&&!sending)render()},60000);
+}
+</script>
+</body>
+</html>

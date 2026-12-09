@@ -17,6 +17,9 @@ h1,h2{font-family:"Bodoni Moda",Georgia,serif;line-height:1.05;text-wrap:balance
 .top svg{width:54px;height:40px;margin-bottom:6px}
 h1{font-size:clamp(32px,5vw,48px)}
 .sub{color:#ecd9e8;margin:8px 0 0;max-width:62ch}
+.video{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:10px 18px;min-height:46px;border-radius:99px;background:var(--gold);color:#2e0a2b;font-weight:600;text-decoration:none}
+.video span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#2e0a2b;color:var(--gold2);font-size:11px}
+.video small{font-weight:400;opacity:.75}.video:hover{background:var(--gold2)}.video:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .band{padding:clamp(20px,3vw,40px) max(5vw,16px) 130px}
 .who{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px}
 .who label{font-weight:600}
@@ -53,6 +56,7 @@ select{font:16px Inter,sans-serif;min-height:46px;padding:0 12px;border-radius:1
   <svg viewBox="0 0 54 40" aria-hidden="true"><path d="M4 34 L8 10 L18 22 L27 4 L36 22 L46 10 L50 34 Z" fill="#f4dea2" stroke="#c99a45" stroke-width="2" stroke-linejoin="round"/><rect x="4" y="33" width="46" height="5" rx="2" fill="#c99a45"/><circle cx="27" cy="4" r="3" fill="#fff"/><circle cx="8" cy="10" r="2.5" fill="#fff"/><circle cx="46" cy="10" r="2.5" fill="#fff"/></svg>
   <h1 id="title">Notre élection Miss France</h1>
   <p class="sub" id="sub">Paris Seine Immobilier élit sa propre Miss France 2027 parmi les 31 candidates officielles.</p>
+  <a class="video" href="https://www.tf1.fr/tf1/miss-france/videos/miss-france-2027-portraits-des-31-candidates-en-video_xt-20261203-9015.html" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> Voir les portraits des 31 candidates en vidéo <small>sur TF1</small></a>
 </div></header>
 <main class="band"><div class="wrap" id="main"><p class="note">Chargement…</p></div></main>
 <div class="bar" id="bar" hidden><div class="wrap"><span class="msg" id="barmsg"></span><button class="btn" id="vote">Voter</button></div></div>

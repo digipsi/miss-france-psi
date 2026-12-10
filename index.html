@@ -64,6 +64,7 @@ select{font:16px Inter,sans-serif;min-height:46px;padding:0 12px;border-radius:1
 .grip{flex:none;color:#b9a6b6;font-size:16px;letter-spacing:-3px;padding:0 2px}
 .ghost{opacity:.4}
 @media(max-width:420px){.slot .grip{display:none}.slot img{width:40px;height:50px}.slot .num{width:36px;height:36px;font-size:18px}}
+.ig{align-self:flex-start;font-size:13px;color:var(--acc);text-decoration:none;padding:8px 4px;min-height:36px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ig:hover{text-decoration:underline}
 .bar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom))}
 .bar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .btn{border:0;border-radius:12px;min-height:48px;padding:0 22px;font:600 16px Inter,sans-serif;cursor:pointer;background:var(--plum);color:#fff}
@@ -90,6 +91,8 @@ select{font:16px Inter,sans-serif;min-height:46px;padding:0 12px;border-radius:1
 <script>
 {
 const C=[["alsace","Alsace","Chiara Blazevic"],["aquitaine","Aquitaine","Solène Videau"],["auvergne","Auvergne","Lina Berthelier"],["bourgogne","Bourgogne","Ilona Perrot"],["bretagne","Bretagne","Margot Ferré-Bernard"],["centre","Centre-Val de Loire","Justine Bourrelier"],["champagne","Champagne-Ardenne","Céline Leduc"],["corse","Corse","Satine Nomary"],["cotedazur","Côte d'Azur","May Haoues"],["franchecomte","Franche-Comté","Emma Ninot"],["guadeloupe","Guadeloupe","Julia Désirée"],["guyane","Guyane","Sandra Justine"],["idf","Île-de-France","Camilla Alash"],["languedoc","Languedoc","Candice Gauch"],["limousin","Limousin","Élise Escuriol"],["lorraine","Lorraine","Léane Froment"],["martinique","Martinique","Maureen-Alycia Lucea-Merlin"],["mayotte","Mayotte","Emma Saïd Issouf"],["midipyrenees","Midi-Pyrénées","Carla Rachail"],["npdc","Nord-Pas-de-Calais","Shana Mendes"],["normandie","Normandie","Pauline Gourlez"],["caledonie","Nouvelle-Calédonie","Lana Prost"],["pdl","Pays de la Loire","Maëlle Hamon"],["picardie","Picardie","Marie Villez"],["poitou","Poitou-Charentes","Mandy Goudal"],["provence","Provence","Ophélie Vitalbo"],["reunion","Réunion","Laetitia Roguet"],["rhonealpes","Rhône-Alpes","Julia Grid-Costantino"],["roussillon","Roussillon","Juliette Gauthier"],["stmartin","Saint-Martin et Saint-Barthélemy","Naïla Parotte"],["tahiti","Tahiti","Leia Diard"]];
+// comptes Instagram officiels des candidates
+const IG={aquitaine:"solene.videau",npdc:"shanamendesoff",auvergne:"linaberthelier",idf:"camillaalash",cotedazur:"may_haoues",rhonealpes:"julia_grid.costantino",lorraine:"leanefromentoff",bretagne:"margot.ferrebernard",languedoc:"candice.gaush",tahiti:"leiadiard_off",guadeloupe:"_juliadesiree_",roussillon:"juliettegauthier___"};
 const byLabel=Object.fromEntries(C.map(c=>[`Miss ${c[1]} · ${c[2]}`,c]));
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const $=s=>document.querySelector(s);
@@ -137,7 +140,7 @@ function render(){
   if(rank()&&!closed())h+=podium();
   if(rank()&&!closed())h+=`<h2 class="gh">${sel.length<n?"Choisis tes 5 favorites":"Tes 5 favorites"}</h2><p class="msg gp">${sel.length<n?"Touche une candidate pour l'ajouter à ton podium (encore "+(n-sel.length)+").":"Touche une candidate cochée pour la retirer de ton podium."}</p>`;
   h+=`<div class="grid">${(cfg.candidates||[]).map(l=>{const c=byLabel[l];if(!c)return"";const on=sel.includes(l),rk=0;
-    return `<div class="cw"><button class="cand${on?" on":""}" data-l="${esc(l)}" aria-pressed="${on}"${closed()?" disabled":""}><img src="photos/${c[0]}.jpg" alt="" loading="lazy" width="400" height="500"><span class="tick${rk?" rk":""}" aria-hidden="true">${rk||""}</span><span class="sash">Miss ${esc(c[1])}</span><b>${esc(c[2])}</b>${rk?`<i class="pl">${rk}${rk>1?"e":"re"} place · ${6-rk} pt${6-rk>1?"s":""}</i>`:""}</button></div>`}).join("")}</div>`;
+    return `<div class="cw"><button class="cand${on?" on":""}" data-l="${esc(l)}" aria-pressed="${on}"${closed()?" disabled":""}><img src="photos/${c[0]}.jpg" alt="" loading="lazy" width="400" height="500"><span class="tick${rk?" rk":""}" aria-hidden="true">${rk||""}</span><span class="sash">Miss ${esc(c[1])}</span><b>${esc(c[2])}</b>${rk?`<i class="pl">${rk}${rk>1?"e":"re"} place · ${6-rk} pt${6-rk>1?"s":""}</i>`:""}</button>${IG[c[0]]?`<a class="ig" href="https://www.instagram.com/${encodeURIComponent(IG[c[0]])}/" target="_blank" rel="noopener">@${esc(IG[c[0]])} ↗</a>`:""}</div>`}).join("")}</div>`;
   m.innerHTML=h;initSort();
   $("#bar").hidden=closed();
   const ok=me&&sel.length===n;

@@ -1,10 +1,17 @@
 {
   "manche": 2,
   "nombre": 5,
-  "action": "https://docs.google.com/forms/d/e/1FAIpQLSdKvxncG3VgksIPBczUnMvZKGd4xI8ORrbscOg9yn-p63HTFw/formResponse",
-  "champNom": "entry.1618247279",
-  "champChoix": "entry.655928456",
-  "limite": 1796922000000,
+  "action": "https://docs.google.com/forms/d/e/1FAIpQLSdZSSYusrr2_DCK-pZZXRxN1x-KMTpLNw_nVt0pcbewvWMksQ/formResponse",
+  "champNom": "entry.1511633969",
+  "champChoix": null,
+  "champsRang": [
+    "entry.724828923",
+    "entry.1880037215",
+    "entry.2144273855",
+    "entry.1561998099",
+    "entry.1264049877"
+  ],
+  "limite": 1796940000000,
   "statut": "https://script.google.com/macros/s/AKfycbxNazXFlF9opzgoPMi71AP6P1p162qhhEscFRjBfwLtMrqL6FX7NkFQFj_j5rZiI2jJcA/exec",
   "prenoms": [
     "Alex",

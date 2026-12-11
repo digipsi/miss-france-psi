@@ -1,17 +1,11 @@
 {
-  "manche": 2,
-  "nombre": 5,
-  "action": "https://docs.google.com/forms/d/e/1FAIpQLSdZSSYusrr2_DCK-pZZXRxN1x-KMTpLNw_nVt0pcbewvWMksQ/formResponse",
-  "champNom": "entry.1511633969",
-  "champChoix": null,
-  "champsRang": [
-    "entry.724828923",
-    "entry.1880037215",
-    "entry.2144273855",
-    "entry.1561998099",
-    "entry.1264049877"
-  ],
-  "limite": 1796940000000,
+  "manche": 3,
+  "nombre": 1,
+  "action": "https://docs.google.com/forms/d/e/1FAIpQLSfO-kD6k2j5b8fogm1cABHy_J9QQ0tSTO5zgNCW9M9-UtF3Hg/formResponse",
+  "champNom": "entry.1674801952",
+  "champChoix": "entry.333482154",
+  "champsRang": null,
+  "limite": 1797008400000,
   "statut": "https://script.google.com/macros/s/AKfycbxNazXFlF9opzgoPMi71AP6P1p162qhhEscFRjBfwLtMrqL6FX7NkFQFj_j5rZiI2jJcA/exec",
   "prenoms": [
     "Alex",
@@ -34,17 +28,10 @@
     "Thomas"
   ],
   "candidates": [
-    "Miss Aquitaine · Solène Videau",
     "Miss Nord-Pas-de-Calais · Shana Mendes",
-    "Miss Auvergne · Lina Berthelier",
-    "Miss Île-de-France · Camilla Alash",
-    "Miss Côte d'Azur · May Haoues",
     "Miss Rhône-Alpes · Julia Grid-Costantino",
-    "Miss Lorraine · Léane Froment",
-    "Miss Bretagne · Margot Ferré-Bernard",
-    "Miss Languedoc · Candice Gauch",
-    "Miss Tahiti · Leia Diard",
-    "Miss Guadeloupe · Julia Désirée",
-    "Miss Roussillon · Juliette Gauthier"
+    "Miss Île-de-France · Camilla Alash",
+    "Miss Roussillon · Juliette Gauthier",
+    "Miss Auvergne · Lina Berthelier"
   ]
 }

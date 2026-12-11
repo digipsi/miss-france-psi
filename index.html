@@ -68,10 +68,10 @@ select{font:16px Inter,sans-serif;min-height:46px;padding:0 12px;border-radius:1
 .win{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;align-items:center;background:radial-gradient(120% 140% at 85% 0,#7a1d6f,var(--plum2));color:#fff;border-radius:20px;padding:18px;margin:0 0 26px;box-shadow:0 0 0 3px var(--gold)}
 .win img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%;border-radius:14px}
 .win span{color:var(--gold2);font-weight:700}.win h2{font-size:clamp(32px,6vw,52px);margin:8px 0 6px}.win p{margin:0;color:#ecd9e8;font-size:18px}
-.res{display:grid;gap:8px}.rr{display:grid;grid-template-columns:40px minmax(0,10em) minmax(0,1fr) 2.5em;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 10px}
+.res{display:grid;gap:8px}.rr{display:grid;grid-template-columns:40px minmax(0,13em) minmax(0,1fr) 3em;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 10px}
 .rr img{width:40px;height:50px;object-fit:cover;object-position:50% 15%;border-radius:6px}.rn b{display:block;font-size:15px}.rn small{color:var(--mute);font-size:13px}
 .rb{height:14px;background:var(--line);border-radius:99px;overflow:hidden}.rb i{display:block;height:100%;background:var(--mute)}.rr.lead .rb i{background:linear-gradient(90deg,#c99a45,var(--gold2))}.rv{text-align:right;font-weight:700}
-@media(max-width:600px){.win{grid-template-columns:1fr;text-align:center}.win img{max-width:240px;margin:0 auto}.rr{grid-template-columns:40px minmax(0,1fr) 2em}.rb{display:none}}
+@media(max-width:600px){.win{grid-template-columns:1fr;text-align:center}.win img{max-width:240px;margin:0 auto}.rr{grid-template-columns:40px minmax(0,1fr) 3em}.rb{display:none}}
 .bar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom))}
 .bar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .btn{border:0;border-radius:12px;min-height:48px;padding:0 22px;font:600 16px Inter,sans-serif;cursor:pointer;background:var(--plum);color:#fff}
@@ -105,7 +105,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&
 const $=s=>document.querySelector(s);
 const TXT={1:["Manche 1 : tes 12 préférées","Choisis tes 12 candidates préférées parmi les 31. Les 12 qui recevront le plus de voix passent à la manche 2."],
 2:["Manche 2 : ton top 5 classé","Voici les 12 candidates retenues par l'équipe. D'abord, choisis tes 5 préférées. Ensuite, classe-les sur ton podium : la 1re place rapporte 5 points, la 2e 4 points, puis 3, 2 et 1. Les 5 qui totalisent le plus de points passent en finale."],
-3:["Manche 3 : notre Miss","Voici notre top 5. Vote pour une seule candidate : la plus votée sera la Miss France de Paris Seine Immobilier ! Le résultat s'affichera ici dès la fin du vote."]};
+3:["Manche 3 : notre Miss","Voici notre top 5. Vote pour une seule candidate ! Le résultat tient compte de tout le concours : la finale compte pour 50 %, la manche 2 pour 30 % et la manche 1 pour 20 %. Il s'affichera ici dès la fin du vote."]};
 let cfg=null,sel=[],me="",sending=false,sent=false,voted=new Set(),closedSrv=false,result=null;
 try{me=localStorage.getItem("psi-miss-nom")||""}catch(e){}
 
@@ -121,10 +121,10 @@ function initSort(){const el=document.getElementById("podlist");if(!el||!window.
     onEnd(){const order=[...el.querySelectorAll(".slot.full")].map(x=>x.dataset.l);if(order.length===sel.length)sel=order;render()}})}
 function rank(){return !!(cfg&&Array.isArray(cfg.champsRang)&&cfg.champsRang.length===cfg.nombre)}
 function renderResult(){
-  const w=byLabel[result.gagnante],sc=(result.scores||[]).filter(x=>byLabel[x[0]]),mx=Math.max(1,...sc.map(x=>x[1]));
+  const w=byLabel[result.gagnante],sc=(result.scores||[]).filter(x=>byLabel[x[0]]),tot=x=>typeof x[2]==="number"?x[2]:x[1],mx=Math.max(1,...sc.map(tot)),fr=n=>String(n).replace(".",",");
   $("#title").textContent="Notre Miss France 2027 est…";$("#sub").textContent="Merci à tous pour vos votes ! Rendez-vous samedi soir sur TF1 pour la vraie élection.";
   $("#main").innerHTML=`<div class="win"><img src="photos/${w[0]}.jpg" alt="" width="400" height="500"><div><span>👑 Miss Paris Seine 2027</span><h2>${esc(w[2])}</h2><p>Miss ${esc(w[1])}</p></div></div>
-  <h2 class="gh">Les votes de la finale</h2><div class="res">${sc.map(([l,n])=>`<div class="rr${l===result.gagnante?" lead":""}"><img src="photos/${byLabel[l][0]}.jpg" alt="" width="40" height="50"><span class="rn"><b>${esc(byLabel[l][2])}</b><small>Miss ${esc(byLabel[l][1])}</small></span><span class="rb"><i style="width:${Math.round(n/mx*100)}%"></i></span><span class="rv">${n}</span></div>`).join("")}</div>`;
+  <h2 class="gh">Le classement final</h2><p class="msg gp">Score sur 100 : la finale compte pour 50 %, la manche 2 pour 30 % et la manche 1 pour 20 %.</p><div class="res">${sc.map(x=>{const l=x[0],t=tot(x);return `<div class="rr${l===result.gagnante?" lead":""}"><img src="photos/${byLabel[l][0]}.jpg" alt="" width="40" height="50"><span class="rn"><b>${esc(byLabel[l][2])}</b><small>Miss ${esc(byLabel[l][1])} · ${x[1]} vote${x[1]>1?"s":""} en finale</small></span><span class="rb"><i style="width:${Math.round(t/mx*100)}%"></i></span><span class="rv">${fr(t)}</span></div>`}).join("")}</div>`;
   $("#bar").hidden=true}
 function closed(){return !cfg||!cfg.action||closedSrv||(cfg.limite&&Date.now()>cfg.limite)}
 async function loadStatus(){
